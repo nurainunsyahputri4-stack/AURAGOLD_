@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraGold Elite - Agensi Digital Marketing Profesional Kelas Dunia</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            50: '#FFFDF5',
+                            100: '#FFF9E0',
+                            200: '#FCEEA7',
+                            300: '#F5DE6B',
+                            400: '#E6C53D',
+                            500: '#D4AF37', // Primary Luxury Gold
+                            600: '#B89025',
+                            700: '#94701B',
+                            800: '#735417',
+                            900: '#5E4314',
+                        },
+                        darkBg: '#08080a',
+                        darkCard: '#121216',
+                        lightBg: '#f8fafc',
+                        lightCard: '#ffffff'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #08080a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4AF37;
+            border-radius: 4px;
+        }
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #FFF9E0 0%, #D4AF37 50%, #94701B 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gold-gradient-bg {
+            background: linear-gradient(135deg, #D4AF37 0%, #F5DE6B 50%, #B89025 100%);
+        }
+        .luxury-card-dark {
+            background: rgba(18, 18, 22, 0.85);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .luxury-card-dark:hover {
+            border-color: rgba(212, 175, 55, 0.7);
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px -15px rgba(212, 175, 55, 0.25);
+        }
+        .luxury-card-light {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+        }
+        .luxury-card-light:hover {
+            border-color: rgba(212, 175, 55, 0.8);
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px -15px rgba(212, 175, 55, 0.2);
+        }
+        .glow-orb {
+            position: absolute;
+            width: 450px;
+            height: 450px;
+            background: radial-gradient(circle, rgba(212,175,55,0.15) 0%, rgba(0,0,0,0) 70%);
+            filter: blur(70px);
+            z-index: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-[#08080a] text-gray-100 font-sans antialiased transition-colors duration-300" id="bodyElement">
+
+    <!-- Glowing Background Orbs -->
+    <div class="glow-orb top-10 left-10"></div>
+    <div class="glow-orb bottom-1/3 right-10"></div>
+
+    <!-- NAVIGATION BAR -->
+    <nav class="fixed top-0 left-0 w-full z-50 bg-[#08080a]/90 backdrop-blur-md border-b border-gold-500/20 transition-colors duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center space-x-3 group">
+                <div class="w-11 h-11 rounded-xl gold-gradient-bg flex items-center justify-center text-darkBg font-black text-xl shadow-lg shadow-gold-500/30 group-hover:scale-105 transition-transform">
+                    A
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-lg font-extrabold tracking-wider gold-gradient-text leading-none">AURAGOLD</span>
+                    <span class="text-[10px] tracking-widest text-gray-400 uppercase font-medium">Elite Agency</span>
+                </div>
+            </a>
+
+            <!-- Desktop Links -->
+            <div class="hidden lg:flex items-center space-x-8 font-medium text-sm text-gray-300">
+                <a href="#problem" class="hover:text-gold-400 transition-colors">Solusi</a>
+                <a href="#services" class="hover:text-gold-400 transition-colors">Layanan</a>
+                <a href="#proof" class="hover:text-gold-400 transition-colors">Bukti Klien</a>
+                <a href="#framework" class="hover:text-gold-400 transition-colors">Framework</a>
+                <a href="#pricing" class="hover:text-gold-400 transition-colors">Investasi</a>
+                <a href="#faq" class="hover:text-gold-400 transition-colors">FAQ</a>
+            </div>
+
+            <!-- Right Actions -->
+            <div class="flex items-center space-x-4">
+                <!-- Theme Toggle Button -->
+                <button onclick="toggleTheme()" id="themeToggleBtn" aria-label="Toggle Theme" class="p-2.5 rounded-xl border border-gold-500/30 text-gold-400 hover:bg-gold-500/10 transition-all">
+                    <i class="fa-solid fa-sun" id="themeIcon"></i>
+                </button>
+
+                <!-- WhatsApp Quick CTA -->
+                <a href="https://wa.me/6285261808511?text=Halo%2C%20saya%20ingin%20konsultasi%20strategi%20digital%20marketing%20berdasarkan%20landing%20page%20AuraGold" target="_blank" class="hidden sm:inline-flex items-center space-x-2 px-5 py-2.5 rounded-xl gold-gradient-bg text-darkBg font-bold text-sm shadow-lg shadow-gold-500/20 hover:scale-105 transition-all">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>WA 085261808511</span>
+                </a>
+
+                <!-- Mobile Menu Button -->
+                <button onclick="toggleMobileMenu()" aria-label="Mobile Menu" class="lg:hidden p-2 rounded-xl border border-gold-500/30 text-gold-400">
+                    <i class="fa-solid fa-bars text-xl" id="menuIcon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Drawer -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-[#121216] border-b border-gold-500/20 px-6 py-6 space-y-4 shadow-2xl transition-all">
+            <a href="#problem" onclick="toggleMobileMenu()" class="block text-gray-300 hover:text-gold-400 font-medium py-1">Solusi</a>
+            <a href="#services" onclick="toggleMobileMenu()" class="block text-gray-300 hover:text-gold-400 font-medium py-1">Layanan</a>
+            <a href="#proof" onclick="toggleMobileMenu()" class="block text-gray-300 hover:text-gold-400 font-medium py-1">Bukti Klien</a>
+            <a href="#framework" onclick="toggleMobileMenu()" class="block text-gray-300 hover:text-gold-400 font-medium py-1">Framework</a>
+            <a href="#pricing" onclick="toggleMobileMenu()" class="block text-gray-300 hover:text-gold-400 font-medium py-1">Investasi</a>
+            <a href="#faq" onclick="toggleMobileMenu()" class="block text-gray-300 hover:text-gold-400 font-medium py-1">FAQ</a>
+            <div class="pt-2">
+                <a href="https://wa.me/6285261808511?text=Halo%2C%20saya%20ingin%20konsultasi%20strategi%20digital%20marketing" target="_blank" class="w-full flex items-center justify-center space-x-2 px-5 py-3 rounded-xl gold-gradient-bg text-darkBg font-bold text-sm">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>Hubungi 085261808511</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 1. HERO SECTION (ATTENTION & HOOK) -->
+    <header class="relative pt-32 pb-20 lg:pt-44 lg:pb-32 overflow-hidden z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-400 text-xs font-semibold tracking-wide uppercase">
+                        <i class="fa-solid fa-crown text-gold-400"></i>
+                        <span>High-Converting Digital Marketing Agency</span>
+                    </div>
+                    
+                    <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.1]">
+                        Ubah Pengunjung Jadi Pembeli & <span class="gold-gradient-text">Lipatgandakan Omzet Bisnis Anda</span>
+                    </h1>
+                    
+                    <p class="text-gray-400 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 font-light leading-relaxed">
+                        Bangun otoritas brand kelas dunia dengan strategi pemasaran digital terstruktur, funnel konversi tinggi, dan kampanye iklan berbayar ber-ROI maksimal.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start space-y-4 sm:space-y-0 sm:space-x-4 pt-4">
+                        <a href="https://wa.me/6285261808511?text=Halo%2C%20saya%20ingin%20konsultasi%20strategi%20digital%20marketing%20085261808511" target="_blank" class="w-full sm:w-auto px-8 py-4 rounded-xl gold-gradient-bg text-darkBg font-extrabold text-base shadow-xl shadow-gold-500/25 hover:scale-105 transition-all flex items-center justify-center space-x-3">
+                            <i class="fa-brands fa-whatsapp text-2xl"></i>
+                            <span>Konsultasi WhatsApp 085261808511</span>
+                        </a>
+                        <a href="#services" class="w-full sm:w-auto px-8 py-4 rounded-xl border border-gold-500/40 text-gold-400 font-semibold hover:bg-gold-500/10 transition-all flex items-center justify-center space-x-2">
+                            <span>Eksplor Layanan</span>
+                            <i class="fa-solid fa-arrow-down text-sm"></i>
+                        </a>
+                    </div>
+
+                    <!-- Hero Stats -->
+                    <div class="pt-8 grid grid-cols-3 gap-4 border-t border-gray-800/80 text-left">
+                        <div class="space-y-1">
+                            <span class="block text-2xl lg:text-3xl font-extrabold gold-gradient-text">9.100+</span>
+                            <span class="text-xs text-gray-400 font-medium">Leads Dihasilkan</span>
+                        </div>
+                        <div class="space-y-1">
+                            <span class="block text-2xl lg:text-3xl font-extrabold gold-gradient-text">82%</span>
+                            <span class="text-xs text-gray-400 font-medium">Peningkatan ROI</span>
+                        </div>
+                        <div class="space-y-1">
+                            <span class="block text-2xl lg:text-3xl font-extrabold gold-gradient-text">10x</span>
+                            <span class="text-xs text-gray-400 font-medium">Skala Bisnis</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Graphic Card -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative mx-auto max-w-md lg:max-w-none">
+                        <div class="absolute -inset-2 rounded-3xl gold-gradient-bg opacity-30 blur-xl"></div>
+                        <div class="relative card-box luxury-card-dark p-8 rounded-3xl space-y-6 shadow-2xl">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-12 h-12 rounded-2xl gold-gradient-bg flex items-center justify-center text-darkBg font-bold text-xl shadow-md">
+                                        <i class="fa-solid fa-chart-line"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-bold text-lg">Conversion Funnel</h3>
+                                        <p class="text-xs text-gray-400">Awareness &rarr; Action</p>
+                                    </div>
+                                </div>
+                                <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-xs font-bold">Aura-Funnel™</span>
+                            </div>
+
+                            <div class="space-y-4">
+                                <div class="p-3 rounded-xl bg-black/40 border border-gold-500/20 flex items-center justify-between">
+                                    <span class="text-xs font-semibold text-gray-300">1. Awareness (Jangkauan Iklan)</span>
+                                    <span class="text-gold-400 font-bold text-xs">100.000+ View</span>
+                                </div>
+                                <div class="p-3 rounded-xl bg-black/40 border border-gold-500/20 flex items-center justify-between">
+                                    <span class="text-xs font-semibold text-gray-300">2. Interest (Engagement)</span>
+                                    <span class="text-gold-400 font-bold text-xs">35.000+ Klik</span>
+                                </div>
+                                <div class="p-3 rounded-xl bg-black/40 border border-gold-500/20 flex items-center justify-between">
+                                    <span class="text-xs font-semibold text-gray-300">3. Desire (Landing Page)</span>
+                                    <span class="text-gold-400 font-bold text-xs">12.500+ Minat</span>
+                                </div>
+                                <div class="p-3 rounded-xl bg-gold-500/20 border border-gold-500/50 flex items-center justify-between">
+                                    <span class="text-xs font-bold text-gold-300">4. Action (Closing WhatsApp)</span>
+                                    <span class="text-gold-300 font-bold text-xs">9.100+ Konversi</span>
+                                </div>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-gold-500/10 border border-gold-500/30 flex items-center space-x-4">
+                                <div class="text-gold-400 text-3xl">
+                                    <i class="fa-brands fa-whatsapp"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-sm">Respon Cepat 24/7</h4>
+                                    <p class="text-xs text-gray-400">Hubungi langsung: 0852-6180-8511</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. PROBLEM & SOLUTION SECTION (EMPATHY & VALUE PROPOSITION) -->
+    <section id="problem" class="py-24 bg-[#0d0d11]/60 border-y border-gold-500/15 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+                <span class="text-gold-400 text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-gold-500/10 border border-gold-500/30">Mengapa Bisnis Anda Stagnan?</span>
+                <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight">Masalah yang Sering Terjadi & <span class="gold-gradient-text">Solusi Nyatanya</span></h2>
+                <p class="text-gray-400 text-base sm:text-lg">Tanpa struktur informasi dan strategi pemasaran yang benar, anggaran iklan Anda hanya akan menguap tanpa hasil.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Problems Box -->
+                <div class="card-box luxury-card-dark p-8 rounded-3xl space-y-6">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-12 h-12 rounded-xl bg-red-500/20 text-red-400 flex items-center justify-center font-bold text-xl">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-red-400">Kendala Utama yang Sering Dihadapi</h3>
+                    </div>
+                    <ul class="space-y-4 text-sm text-gray-300">
+                        <li class="flex items-start space-x-3">
+                            <i class="fa-solid fa-xmark text-red-400 mt-1"></i>
+                            <span><strong>Iklan Boros Tanpa Leads:</strong> Biaya iklan harian membengkak, namun calon pembeli yang masuk ke WhatsApp sangat sedikit atau bahkan tidak ada.</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <i class="fa-solid fa-xmark text-red-400 mt-1"></i>
+                            <span>Visitors datang berkunjung ke website, namun langsung kabur karena struktur landing page membosankan & tidak meyakinkan.</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <i class="fa-solid fa-xmark text-red-400 mt-1"></i>
+                            <span>Brand kalah bersaing dengan kompetitor di mesin pencari Google karena tidak memiliki strategi SEO yang kuat.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Solution Box -->
+                <div class="card-box luxury-card-dark p-8 rounded-3xl space-y-6">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-12 h-12 rounded-xl gold-gradient-bg text-darkBg flex items-center justify-center font-bold text-xl shadow-lg">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        </div>
+                        <h3 class="text-xl font-bold gold-gradient-text">Solusi Eksklusif AuraGold</h3>
+                    </div>
+                    <ul class="space-y-4 text-sm text-gray-300">
+                        <li class="flex items-start space-x-3">
+                            <i class="fa-solid fa-check text-gold-400 mt-1"></i>
+                            <span><strong>Funneling Berbasis Konversi Tinggi:</strong> Menggiring calon pelanggan secara terstruktur dari Awareness, Interest, Desire, hingga Action (Closing WA).</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <i class="fa-solid fa-check text-gold-400 mt-1"></i>
+                            <span>Landing page estetis berstandar dunia yang dirancang khusus untuk memikat psikologi pembeli dalam hitungan detik.</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <i class="fa-solid fa-check text-gold-400 mt-1"></i>
+                            <span>Optimasi iklan terukur dengan laporan transparan dan koneksi instan ke nomor WhatsApp 085261808511.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. CORE SERVICES SECTION (INTEREST & DESIRE) -->
+    <section id="services" class="py-24 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+                <span class="text-gold-400 text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-gold-500/10 border border-gold-500/30">Layanan Unggulan</span>
+                <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight">Solusi Digital Marketing <span class="gold-gradient-text">Penuh Prestise</span></h2>
+                <p class="text-gray-400 text-base sm:text-lg">Portofolio layanan komprehensif untuk mendominasi pasar dan memperkuat brand authority perusahaan Anda.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="card-box luxury-card-dark p-8 rounded-3xl space-y-6 group">
+                    <div class="w-16 h-16 rounded-2xl gold-gradient-bg flex items-center justify-center text-darkBg text-2xl group-hover:scale-110 transition-transform shadow-lg shadow-gold-500/20">
+                        <i class="fa-solid fa-bullhorn"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold tracking-wide">Paid Ads Management</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Kelola Meta Ads (FB & IG), TikTok Ads, dan Google Ads dengan penargetan audiens presisi untuk menghasilkan konversi penjualan instan dan ROI maksimal.
+                    </p>
+                    <a href="https://wa.me/6285261808511?text=Halo%2C%20saya%20tertarik%20dengan%20Paid%20Ads%20Management" target="_blank" class="inline-flex items-center space-x-2 text-gold-400 font-semibold text-sm hover:text-gold-300 pt-2">
+                        <span>Konsultasi Layanan</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="card-box luxury-card-dark p-8 rounded-3xl space-y-6 group">
+                    <div class="w-16 h-16 rounded-2xl gold-gradient-bg flex items-center justify-center text-darkBg text-2xl group-hover:scale-110 transition-transform shadow-lg shadow-gold-500/20">
+                        <i class="fa-solid fa-magnifying-glass-chart"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold tracking-wide">SEO & Google Dominance</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Dominasi halaman pertama mesin pencari Google agar calon pelanggan menemukan website bisnis Anda setiap hari secara organik tanpa biaya iklan tambahan.
+                    </p>
+                    <a href="https://wa.me/6285261808511?text=Halo%2C%20saya%20tertarik%20dengan%20layanan%20SEO%20Google" target="_blank" class="inline-flex items-center space-x-2 text-gold-400 font-semibold text-sm hover:text-gold-300 pt-2">
+                        <span>Konsultasi Layanan</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="card-box luxury-card-dark p-8 rounded-3xl space-y-6 group">
+                    <div class="w-16 h-16 rounded-2xl gold-gradient-bg flex items-center justify-center text-darkBg text-2xl group-hover:scale-110 transition-transform shadow-lg shadow-gold-500/20">
+                        <i class="fa-solid fa-laptop-code"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold tracking-wide">High-Converting Funnel & Landing Page</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Desain landing page mewah berkecepatan tinggi dengan struktur psikologi konversi tingkat tinggi yang terbukti mengubah pengunjung menjadi pembeli di WhatsApp.
+                    </p>
+                    <a href="https://wa.me/6285261808511?text=Halo%2C%20saya%20tertarik%20dengan%20Landing%20Page%20Design" target="_blank" class="inline-flex items-center space-x-2 text-gold-400 font-semibold text-sm hover:text-gold-300 pt-2">
+                        <span>Konsultasi Layanan</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. SOCIAL PROOF & RESULTS SECTION (TRUST BUILDER) -->
+    <section id="proof" class="py-24 bg-[#0d0d11]/60 border-y border-gold-500/15 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+                <span class="text-gold-400 text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-gold-500/10 border border-gold-500/30">Bukti Nyata & Statistik</span>
+                <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight">Dipercaya Oleh <span class="gold-gradient-text">9.100+ Alumni & Klien Sukses</span></h2>
+                <p class="text-gray-400 text-base sm:text-lg">Pencapaian terukur yang membuktikan keandalan strategi agensi kami di berbagai sektor industri.</p>
+            </div>
+
+            <!-- Stats Bar -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16">
+                <div class="card-box luxury-card-dark p-6 rounded-2xl text-center space-y-2">
+                    <span class="text-3xl font-black gold-gradient-text">9.100+</span>
+                    <p class="text-xs text-gray-400 font-medium">Leads Berkualitas</p>
+                </div>
+                <div class="card-box luxury-card-dark p-6 rounded-2xl text-center space-y-2">
+                    <span class="text-3xl font-black gold-gradient-text">82%</span>
+                    <p class="text-xs text-gray-400 font-medium">Peningkatan Omzet Rata-rata</p>
+                </div>
+                <div class="card-box luxury-card-dark p-6 rounded-2xl text-center space-y-2">
+                    <span class="text-3xl font-black gold-gradient-text">500+</span>
+                    <p class="text-xs text-gray-400 font-medium">Brand & UMKM Didampingi</p>
+                </div>
+                <div class="card-box luxury-card-dark p-6 rounded-2xl text-center space-y-2">
+                    <span class="text-3xl font-black gold-gradient-text">10x</span>
+                    <p class="text-xs text-gray-400 font-medium">Return on Investment (ROI)</p>
+                </div>
+            </div>
+
+            <!-- Testimonials Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="card-box luxury-card-dark p-8 rounded-3xl space-y-6">
+                    <div class="flex text-gold-400 space-x-1">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-300 text-sm italic leading-relaxed">
+                        "Omzet brand kami melompat jauh setelah menggunakan jasa landing page dan funneling dari AuraGold. Prospek WhatsApp masuk tidak pernah berhenti!"
+                    </p>
+                    <div class="flex items-center space-x-4 pt-4 border-t border-gray-800">
+                        <div class="w-12 h-12 rounded-full gold-gradient-bg flex items-center justify-center text-darkBg font-bold text-sm">HS</div>
+                        <div>
+                            <h4 class="font-bold text-sm">Hendra Santoso</h4>
+                            <p class="text-xs text-gray-400">CEO Elegance Luxury</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-box luxury-card-dark p-8 rounded-3xl space-y-6">
+                    <div class="flex text-gold-400 space-x-1">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-300 text-sm italic leading-relaxed">
+                        "Strategi SEO dan Google Ads mereka sangat tajam. Website kami kini nangkring di urutan #1 dan omzet naik drastis 82%."
+                    </p>
+                    <div class="flex items-center space-x-4 pt-4 border-t border-gray-800">
+                        <div class="w-12 h-12 rounded-full gold-gradient-bg flex items-center justify-center text-darkBg font-bold text-sm">DR</div>
+                        <div>
+                            <h4 class="font-bold text-sm">Dewi Rahmawati</h4>
+                            <p class="text-xs text-gray-400">Direktur Properti Nasional</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-box luxury-card-dark p-8 rounded-3xl space-y-6">
+                    <div class="flex text-gold-400 space-x-1">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-300 text-sm italic leading-relaxed">
+                        "Konsultasi langsung via WhatsApp 085261808511 sangat responsif dan solutif. Sangat direkomendasikan untuk pemilik bisnis serius."
+                    </p>
+                    <div class="flex items-center space-x-4 pt-4 border-t border-gray-800">
+                        <div class="w-12 h-12 rounded-full gold-gradient-bg flex items-center justify-center text-darkBg font-bold text-sm">KA</div>
+                        <div>
+                            <h4 class="font-bold text-sm">Kevin Adrian</h4>
+                            <p class="text-xs text-gray-400">Founder Franchise Kuliner</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. STEP-BY-STEP FRAMEWORK (ACTIONABLE STEPS) -->
+    <section id="framework" class="py-24 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+                <span class="text-gold-400 text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-gold-500/10 border border-gold-500/30">Langkah Kerja Agensi</span>
+                <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight">Step-by-Step Menuju <span class="gold-gradient-text">Dominasi Pasar</span></h2>
+                <p class="text-gray-400 text-base sm:text-lg">Proses transparan dan terukur yang kami jalankan untuk memastikan brand Anda mencetak kesuksesan maksimal.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <!-- Step 1 -->
+                <div class="card-box luxury-card-dark p-8 rounded-3xl space-y-4 relative">
+                    <div class="w-12 h-12 rounded-xl gold-gradient-bg text-darkBg flex items-center justify-center font-black text-xl">01</div>
+                    <h3 class="text-xl font-bold">Analisis & Riset</h3>
+                    <p class="text-gray-400 text-xs leading-relaxed">Kami menganalisis produk, target audiens, dan kompetitor Anda secara mendalam untuk menemukan celah pasar terbaik.</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="card-box luxury-card-dark p-8 rounded-3xl space-y-4 relative">
+                    <div class="w-12 h-12 rounded-xl gold-gradient-bg text-darkBg flex items-center justify-center font-black text-xl">02</div>
+                    <h3 class="text-xl font-bold">Strategi & Funnel</h3>
+                    <p class="text-gray-400 text-xs leading-relaxed">Merancang struktur landing page konversi tinggi dan menyusun skrip penawaran persuasif berbasis psikologi pembeli.</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="card-box luxury-card-dark p-8 rounded-3xl space-y-4 relative">
+                    <div class="w-12 h-12 rounded-xl gold-gradient-bg text-darkBg flex items-center justify-center font-black text-xl">03</div>
+                    <h3 class="text-xl font-bold">Eksekusi Iklan</h3>
+                    <p class="text-gray-400 text-xs leading-relaxed">Menjalankan kampanye iklan berbayar (Meta/Google Ads) serta optimasi SEO dengan pengawasan ketat setiap hari.</p>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="card-box luxury-card-dark p-8 rounded-3xl space-y-4 relative">
+                    <div class="w-12 h-12 rounded-xl gold-gradient-bg text-darkBg flex items-center justify-center font-black text-xl">04</div>
+                    <h3 class="text-xl font-bold">Scaling & Omzet Naik</h3>
+                    <p class="text-gray-400 text-xs leading-relaxed">Melakukan evaluasi performa, mengoptimalkan ROI, dan melipatgandakan anggaran iklan untuk keuntungan maksimal.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. PRICING / PACKAGES SECTION (INVESTMENT CLARITY) -->
+    <section id="pricing" class="py-24 bg-[#0d0d11]/60 border-t border-gold-500/15 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+                <span class="text-gold-400 text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-gold-500/10 border border-gold-500/30">Investasi Pertumbuhan</span>
+                <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight">Paket Layanan <span class="gold-gradient-text">Eksklusif</span></h2>
+                <p class="text-gray-400 text-base sm:text-lg">Pilih paket transparan yang paling sesuai dengan skala dan target ambisius bisnis Anda.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+                <!-- Starter -->
+                <div class="card-box luxury-card-dark p-8 rounded-3xl flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <span class="text-xs font-bold uppercase px-3 py-1 rounded-full bg-gray-800 text-gray-300">Starter Growth</span>
+                        <h3 class="text-2xl font-extrabold">Paket Starter</h3>
+                        <p class="text-gray-400 text-xs">Cocok untuk UMKM yang ingin mulai membangun kehadiran digital kokoh.</p>
+                        <div class="pt-4 pb-2 border-t border-gray-800">
+                            <span class="text-3xl font-black gold-gradient-text">Rp 3,5 Juta</span>
+                            <span class="text-xs text-gray-400"> / bulan</span>
+                        </div>
+                        <ul class="space-y-3 text-sm text-gray-300">
+                            <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-gold-400"></i><span>Optimasi Media Sosial</span></li>
+                            <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-gold-400"></i><span>12 Konten Kreatif Bulanan</span></li>
+                            <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-gold-400"></i><span>Dasar SEO On-Page</span></li>
+                        </ul>
+                    </div>
+                    <a href="https://wa.me/6285261808511?text=Halo%2C%20saya%20tertarik%20Paket%20Starter%20085261808511" target="_blank" class="w-full py-3.5 rounded-xl border border-gold-500/40 text-gold-400 font-bold text-center hover:bg-gold-500/10 transition-all">
+                        Pilih Paket Starter
+                    </a>
+                </div>
+
+                <!-- Growth (Featured) -->
+                <div class="card-box luxury-card-dark p-8 rounded-3xl flex flex-col justify-between space-y-6 relative border-2 border-gold-500 shadow-2xl shadow-gold-500/20 scale-105 bg-[#16161c]">
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full gold-gradient-bg text-darkBg text-xs font-extrabold uppercase tracking-wide">
+                        Paling Populer
+                    </div>
+                    <div class="space-y-4">
+                        <span class="text-xs font-bold uppercase px-3 py-1 rounded-full bg-gold-500/20 text-gold-400">Business Elite</span>
+                        <h3 class="text-2xl font-extrabold">Paket Growth</h3>
+                        <p class="text-gray-400 text-xs">Dirancang untuk brand yang ingin berekspansi cepat & mendominasi penjualan.</p>
+                        <div class="pt-4 pb-2 border-t border-gray-800">
+                            <span class="text-3xl font-black gold-gradient-text">Rp 7,5 Juta</span>
+                            <span class="text-xs text-gray-400"> / bulan</span>
+                        </div>
+                        <ul class="space-y-3 text-sm text-gray-300">
+                            <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-gold-400"></i><span>Full Social Media Management</span></li>
+                            <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-gold-400"></i><span>24 Konten Premium & Reels</span></li>
+                            <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-gold-400"></i><span>Paid Ads Management (Meta & Google)</span></li>
+                            <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-gold-400"></i><span>Landing Page Konversi Tinggi</span></li>
+                        </ul>
+                    </div>
+                    <a href="https://wa.me/6285261808511?text=Halo%2C%20saya%20tertarik%20Paket%20Growth%20085261808511" target="_blank" class="w-full py-3.5 rounded-xl gold-gradient-bg text-darkBg font-extrabold text-center shadow-lg shadow-gold-500/30 hover:scale-105 transition-all">
+                        Pilih Paket Growth
+                    </a>
+                </div>
+
+                <!-- Enterprise -->
+                <div class="card-box luxury-card-dark p-8 rounded-3xl flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <span class="text-xs font-bold uppercase px-3 py-1 rounded-full bg-gray-800 text-gray-300">Enterprise King</span>
+                        <h3 class="text-2xl font-extrabold">Paket Enterprise</h3>
+                        <p class="text-gray-400 text-xs">Solusi menyeluruh tanpa kompromi untuk perusahaan skala korporasi.</p>
+                        <div class="pt-4 pb-2 border-t border-gray-800">
+                            <span class="text-3xl font-black gold-gradient-text">Custom</span>
+                            <span class="text-xs text-gray-400"> / sesuai kebutuhan</span>
+                        </div>
+                        <ul class="space-y-3 text-sm text-gray-300">
+                            <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-gold-400"></i><span>Full Digital Marketing Team</span></li>
+                            <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-gold-400"></i><span>Unlimited Konten & Video Production</span></li>
+                            <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-gold-400"></i><span>Dedicated Account Manager 24/7</span></li>
+                        </ul>
+                    </div>
+                    <a href="https://wa.me/6285261808511?text=Halo%2C%20saya%20tertarik%20Paket%20Enterprise%20085261808511" target="_blank" class="w-full py-3.5 rounded-xl border border-gold-500/40 text-gold-400 font-bold text-center hover:bg-gold-500/10 transition-all">
+                        Diskusikan Custom
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. FAQ SECTION -->
+    <section id="faq" class="py-24 relative z-10">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center space-y-4 mb-16">
+                <span class="text-gold-400 text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-gold-500/10 border border-gold-500/30">Pertanyaan Umum</span>
+                <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight">FAQ <span class="gold-gradient-text">(Frequently Asked Questions)</span></h2>
+                <p class="text-gray-400 text-base">Jawaban atas pertanyaan yang sering diajukan seputar layanan digital marketing kami.</p>
+            </div>
+
+            <div class="space-y-4">
+                <!-- FAQ 1 -->
+                <div class="card-box luxury-card-dark p-6 rounded-2xl cursor-pointer" onclick="toggleFaq(1)">
+                    <div class="flex items-center justify-between font-bold text-base">
+                        <span>Berapa lama hasil digital marketing bisa terlihat?</span>
+                        <i class="fa-solid fa-chevron-down text-gold-400 transition-transform" id="faqIcon1"></i>
+                    </div>
+                    <p class="text-gray-400 text-sm mt-3 hidden" id="faqAns1">
+                        Untuk iklan berbayar (Meta/Google Ads), hasil leads dan penjualan biasanya mulai masuk dalam 3 hingga 7 hari pertama. Sedangkan untuk SEO organik, umumnya memerlukan waktu 3 hingga 6 bulan untuk menduduki peringkat teratas Google secara stabil.
+                    </p>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="card-box luxury-card-dark p-6 rounded-2xl cursor-pointer" onclick="toggleFaq(2)">
+                    <div class="flex items-center justify-between font-bold text-base">
+                        <span>Bagaimana cara kerja konsultasi via WhatsApp 085261808511?</span>
+                        <i class="fa-solid fa-chevron-down text-gold-400 transition-transform" id="faqIcon2"></i>
+                    </div>
+                    <p class="text-gray-400 text-sm mt-3 hidden" id="faqAns2">
+                        Anda cukup mengklik tombol WhatsApp mana pun di halaman ini. Anda akan langsung terhubung dengan konsultan senior kami di nomor 085261808511 untuk membahas profil bisnis, kendala iklan, dan strategi terbaik secara gratis.
+                    </p>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="card-box luxury-card-dark p-6 rounded-2xl cursor-pointer" onclick="toggleFaq(3)">
+                    <div class="flex items-center justify-between font-bold text-base">
+                        <span>Apakah agensi ini cocok untuk semua jenis industri bisnis?</span>
+                        <i class="fa-solid fa-chevron-down text-gold-400 transition-transform" id="faqIcon3"></i>
+                    </div>
+                    <p class="text-gray-400 text-sm mt-3 hidden" id="faqAns3">
+                        Ya! Kami memiliki pengalaman mendampingi berbagai sektor industri mulai dari e-commerce fashion, properti, kuliner/franchise, jasa B2B, hingga klinik kesehatan dan korporasi skala besar.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. SECONDARY CTA & STICKY FLOATING WHATSAPP -->
+    <section class="py-20 relative z-10 bg-gradient-to-t from-[#0d0d11] to-[#08080a] border-t border-gold-500/20">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8">
+            <div class="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-400 text-xs font-bold uppercase tracking-widest">
+                <i class="fa-solid fa-bolt text-gold-400"></i>
+                <span>Amankan Slot Konsultasi Gratis Hari Ini</span>
+            </div>
+            <h2 class="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
+                Siap Menguasai Pasar Digital & <span class="gold-gradient-text">Melipatgandakan Omzet Bisnis?</span>
+            </h2>
+            <p class="text-gray-400 text-base sm:text-lg max-w-2xl mx-auto font-light">
+                Jangan biarkan kompetitor mendahului Anda. Hubungi tim ahli kami sekarang via WhatsApp dan dapatkan analisis strategi pemasaran digital gratis.
+            </p>
+            <div class="pt-4 flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-6">
+                <a href="https://wa.me/6285261808511?text=Halo%2C%20saya%20ingin%20konsultasi%20strategi%20digital%20marketing%20085261808511" target="_blank" class="w-full sm:w-auto px-10 py-5 rounded-2xl gold-gradient-bg text-darkBg font-extrabold text-lg shadow-2xl shadow-gold-500/40 hover:scale-105 transition-all flex items-center justify-center space-x-3">
+                    <i class="fa-brands fa-whatsapp text-3xl"></i>
+                    <span>Chat WhatsApp 085261808511</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FLOATING WHATSAPP BUTTON -->
+    <a href="https://wa.me/6285261808511?text=Halo%2C%20saya%20tertarik%20dengan%20layanan%20digital%20marketing%20085261808511" target="_blank" aria-label="WhatsApp Chat" class="fixed bottom-6 right-6 z-50 w-16 h-16 rounded-full bg-emerald-500 text-white flex items-center justify-center text-3xl shadow-2xl shadow-emerald-500/50 hover:scale-110 transition-transform group animate-bounce">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span class="absolute right-20 bg-darkBg text-white text-xs font-semibold px-4 py-2 rounded-xl shadow-xl border border-gold-500/30 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+            Chat 085261808511
+        </span>
+    </a>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#050507] border-t border-gold-500/20 pt-16 pb-12 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="space-y-4 md:col-span-1">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-xl gold-gradient-bg flex items-center justify-center text-darkBg font-black text-xl shadow-lg">
+                            A
+                        </div>
+                        <span class="text-xl font-bold tracking-wider gold-gradient-text">AURAGOLD</span>
+                    </div>
+                    <p class="text-gray-400 text-xs leading-relaxed">
+                        Agensi digital marketing mewah dan terpercaya untuk bisnis yang menginginkan dominasi pasar absolut dan ROI maksimal.
+                    </p>
+                </div>
+
+                <div class="space-y-4">
+                    <h4 class="font-bold text-sm text-gold-400 uppercase tracking-wider">Layanan Utama</h4>
+                    <ul class="space-y-2 text-xs text-gray-400">
+                        <li><a href="#services" class="hover:text-gold-400 transition-colors">Paid Ads Management</a></li>
+                        <li><a href="#services" class="hover:text-gold-400 transition-colors">SEO & Google Dominance</a></li>
+                        <li><a href="#services" class="hover:text-gold-400 transition-colors">Landing Page & Funnel Design</a></li>
+                    </ul>
+                </div>
+
+                <div class="space-y-4">
+                    <h4 class="font-bold text-sm text-gold-400 uppercase tracking-wider">Navigasi Cepat</h4>
+                    <ul class="space-y-2 text-xs text-gray-400">
+                        <li><a href="#problem" class="hover:text-gold-400 transition-colors">Solusi & Masalah</a></li>
+                        <li><a href="#proof" class="hover:text-gold-400 transition-colors">Bukti Klien</a></li>
+                        <li><a href="#framework" class="hover:text-gold-400 transition-colors">Framework Kerja</a></li>
+                        <li><a href="#pricing" class="hover:text-gold-400 transition-colors">Paket Investasi</a></li>
+                    </ul>
+                </div>
+
+                <div class="space-y-4">
+                    <h4 class="font-bold text-sm text-gold-400 uppercase tracking-wider">Hubungi Kami</h4>
+                    <p class="text-xs text-gray-400">WhatsApp Resmi:</p>
+                    <a href="https://wa.me/6285261808511?text=Halo%2C%20saya%20ingin%20konsultasi%20digital%20marketing%20085261808511" target="_blank" class="inline-flex items-center space-x-2 text-gold-400 font-bold text-sm hover:underline">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>0852-6180-8511</span>
+                    </a>
+                    <p class="text-xs text-gray-400 pt-2">Email: support@auragold-elite.com</p>
+                </div>
+            </div>
+
+            <div class="pt-8 border-t border-gray-900 text-center text-xs text-gray-500">
+                &copy; 2026 AuraGold Elite Digital Agency. Seluruh Hak Cipta Dilindungi.
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVITY & THEME SWITCHING SCRIPT -->
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const icon = document.getElementById('menuIcon');
+            menu.classList.toggle('hidden');
+            if(menu.classList.contains('hidden')) {
+                icon.className = 'fa-solid fa-bars text-xl';
+            } else {
+                icon.className = 'fa-solid fa-xmark text-xl';
+            }
+        }
+
+        function toggleTheme() {
+            const body = document.getElementById('bodyElement');
+            const navbar = document.getElementById('navbar');
+            const themeIcon = document.getElementById('themeIcon');
+            const cards = document.querySelectorAll('.card-box');
+            
+            body.classList.toggle('light-mode');
+            
+            if (body.classList.contains('light-mode')) {
+                body.style.backgroundColor = '#f8fafc';
+                body.style.color = '#0f172a';
+                navbar.style.backgroundColor = 'rgba(255, 255, 255, 0.9)';
+                themeIcon.className = 'fa-solid fa-moon';
+                
+                cards.forEach(card => {
+                    card.classList.remove('luxury-card-dark');
+                    card.classList.add('luxury-card-light');
+                });
+            } else {
+                body.style.backgroundColor = '#08080a';
+                body.style.color = '#f3f4f6';
+                navbar.style.backgroundColor = 'rgba(8, 8, 10, 0.9)';
+                themeIcon.className = 'fa-solid fa-sun';
+                
+                cards.forEach(card => {
+                    card.classList.remove('luxury-card-light');
+                    card.classList.add('luxury-card-dark');
+                });
+            }
+        }
+
+        function toggleFaq(id) {
+            const ans = document.getElementById('faqAns' + id);
+            const icon = document.getElementById('faqIcon' + id);
+            ans.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+        }
+    </script>
+</body>
+</html>
